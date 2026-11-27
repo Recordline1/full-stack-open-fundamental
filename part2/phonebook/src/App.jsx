@@ -70,7 +70,7 @@ const App = () => {
       })
       .catch(error => {
         console.log(error.message)
-        alert(error.message)
+        notificationMessage(error.response?.data?.error, false)
       })
 
   }
@@ -102,26 +102,23 @@ const App = () => {
   )
 
   return (
-    <div>
+    <div className="wrapper">
 
-      <h1>Phonebook</h1>
-      <Notification message={errorMessage.message} status={errorMessage.status} />
-
-      <Filter filter={filter} handleFilterChange={(e) => setFilter(e.target.value)} />
-
-      <h3>Add a new number</h3>
-
-      <PersonForm
-        name={name}
-        number={number}
-        handleNameChange={setName}
-        handleNumberChange={setNumber}
-        addPerson={addPerson}
-      />
-
-      <h3>Numbers</h3>
-
-      <Persons persons={filteredPersons} removePerson={removePerson} />
+      <div className="main">
+        <h1>Phonebook</h1>
+        <Notification message={errorMessage.message} status={errorMessage.status} />
+        <Filter filter={filter} handleFilterChange={(e) => setFilter(e.target.value)} />
+        <h3>Add a new number</h3>
+        <PersonForm
+          name={name}
+          number={number}
+          handleNameChange={setName}
+          handleNumberChange={setNumber}
+          addPerson={addPerson}
+        />
+        <h3>Numbers</h3>
+        <Persons persons={filteredPersons} removePerson={removePerson} />
+      </div>
 
       <Footer />
     </div>
